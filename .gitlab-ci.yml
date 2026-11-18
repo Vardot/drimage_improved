@@ -85,7 +85,7 @@ build:composer-validate:
 # ---------------------------------------------------------------------------
 phpcs:
   stage: validate
-  image: public.ecr.aws/docker/library/php:8.3-cli
+  image: public.ecr.aws/docker/library/php:8.5-cli
   before_script:
     - *retry_net
     - apt-get update -y > /dev/null && apt-get install -y -qq git unzip > /dev/null
@@ -99,7 +99,7 @@ phpcs:
 
 phpstan:
   stage: validate
-  image: public.ecr.aws/docker/library/php:8.3-cli
+  image: public.ecr.aws/docker/library/php:8.5-cli
   before_script:
     - *retry_net
     - apt-get update -y > /dev/null && apt-get install -y -qq git unzip > /dev/null
@@ -170,7 +170,7 @@ stylelint:
 # Proven under gitlab-ci-local (Drupal ~11.4): 17 tests, 76 assertions, OK.
 phpunit:
   stage: unit
-  image: public.ecr.aws/docker/library/php:8.3-cli
+  image: public.ecr.aws/docker/library/php:8.5-cli
   services:
     - name: public.ecr.aws/docker/library/mariadb:10.11
       alias: mariadb
@@ -183,7 +183,7 @@ phpunit:
     - *retry_net
     - apt-get update -y > /dev/null && apt-get install -y -qq git unzip libzip-dev libpng-dev libjpeg-dev libfreetype6-dev libwebp-dev default-mysql-client > /dev/null
     # --with-webp is REQUIRED, not cosmetic: this module renders a WebP <source>
-    # in its <picture>, and the php:8.3-cli GD build has no WebP support unless it
+    # in its <picture>, and the php:8.5-cli GD build has no WebP support unless it
     # is compiled in. Without it every `*.webp` derivative fails to generate, the
     # browser picks the WebP source and shows a broken image.
     - docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp > /dev/null
@@ -227,7 +227,7 @@ phpunit:
 # provisioning below comes from the testing recipe (config + default content).
 .acceptance:
   stage: test
-  image: public.ecr.aws/docker/library/php:8.3-cli
+  image: public.ecr.aws/docker/library/php:8.5-cli
   services:
     - name: public.ecr.aws/docker/library/mariadb:10.11
       alias: mariadb
@@ -248,7 +248,7 @@ phpunit:
     - *retry_net
     - apt-get update -y > /dev/null && apt-get install -y -qq git unzip curl gnupg libzip-dev libpng-dev libjpeg-dev libfreetype6-dev libwebp-dev default-mysql-client > /dev/null
     # --with-webp is REQUIRED, not cosmetic: this module renders a WebP <source>
-    # in its <picture>, and the php:8.3-cli GD build has no WebP support unless it
+    # in its <picture>, and the php:8.5-cli GD build has no WebP support unless it
     # is compiled in. Without it every `*.webp` derivative fails to generate, the
     # browser picks the WebP source and shows a broken image.
     - docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp > /dev/null
