@@ -3,6 +3,6 @@ type: module
 description: 'Testing only. Simulates another request generating a Drimage derivative, so the functional tests can reproduce the "Image generation in progress" race. Never enable on a real site.'
 package: Testing
 hidden: true
-core_version_requirement: ^10 || ^11 || ^12
+core_version_requirement: ^10.6 || ^11.4 || ^12
 dependencies:
   - drimage_improved:drimage_improved
