@@ -402,6 +402,10 @@
   }
 
   function handleResize() {
+    // A resize can come before the first attach() has created the observer.
+    if (!observer) {
+      return;
+    }
     const images = document.querySelectorAll('.drimage:not(.is-loading)');
     images.forEach((img) => {
       observer.unobserve(img);
