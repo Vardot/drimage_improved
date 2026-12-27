@@ -29,8 +29,8 @@
 stages: [build, validate, unit, lighthouse, test, report]
 
 variables:
-  # Drupal 11.4 is the current supported minor.
-  DRUPAL_CORE: "11.4.14"
+  # Drupal 11.5 is the current supported minor.
+  DRUPAL_CORE: "11.5.1"
   COMPOSER_ALLOW_SUPERUSER: "1"
   COMPOSER_MEMORY_LIMIT: "-1"
 
@@ -105,7 +105,7 @@ phpstan:
     - composer config minimum-stability dev
     # focal_point is a soft integration point for Drimage's derivatives; pull it
     # so phpstan-drupal can resolve the classes the module references.
-    - retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W mglaman/phpstan-drupal phpstan/extension-installer drush/drush drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
+    - retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W mglaman/phpstan-drupal phpstan/extension-installer "drush/drush:^13" drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
     - retry_net composer install --no-interaction --no-progress --ignore-platform-reqs
     - mkdir -p web/modules/custom && cp -r "$CI_PROJECT_DIR" web/modules/custom/drimage_improved
   script:
@@ -159,7 +159,7 @@ stylelint:
 # ---------------------------------------------------------------------------
 # Native PHPUnit Kernel tests (back-end logic; need a DB only). Browser-level
 # coverage lives in the browser-based functional test suite (functional-acceptance),
-# not in PHPUnit Functional tests. Builds a scratch Drupal ~11.4 with
+# not in PHPUnit Functional tests. Builds a scratch Drupal ~11.5 with
 # drimage_improved, the optional integration modules and drupal/core-dev.
 #
 # Proven under gitlab-ci-local (Drupal ~11.4): 17 tests, 76 assertions, OK.
@@ -209,7 +209,7 @@ phpunit:
 # Front-end BDD acceptance (Playwright + Cucumber-js via @vardot/varbase-e2e).
 #
 # HEAVY / BROWSER-BASED. This job needs, in one runner:
-#   * PHP + Composer to build Drupal ~11.4 with drimage_improved + focal_point,
+#   * PHP + Composer to build Drupal ~11.5 with drimage_improved + focal_point,
 #   * a MariaDB service and a drush site install,
 #   * homepage content that actually renders a Drimage image (an image field
 #     using the Drimage formatter, a node with a focal-point image, set as the
@@ -260,7 +260,7 @@ phpunit:
       composer config --no-plugins allow-plugins true
       composer config minimum-stability dev
       composer config prefer-stable true
-      retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W drush/drush drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
+      retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W "drush/drush:^13" drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
       retry_net composer install --no-interaction --no-progress --ignore-platform-reqs
     - cd /drupal
     - mkdir -p web/modules/custom && cp -r "$CI_PROJECT_DIR" web/modules/custom/drimage_improved

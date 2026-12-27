@@ -293,7 +293,8 @@ final class DrimageManager extends ImageStyleDownloadController implements Drima
       // Wait a tiny little bit to make sure another request isn't still adding
       // effects to the image style.
       usleep(rand(10000, 50000));
-      $image_style = ImageStyle::load($name);
+      // Not load(): its static cache still holds that the style is missing.
+      $image_style = $this->entityTypeManager()->getStorage('image_style')->loadUnchanged($name);
     }
     catch (\Exception $e) {
       return NULL;
