@@ -119,6 +119,10 @@ class DrImageUriFormatter extends DrImageFormatter {
           break;
       }
 
+      // Text in every mode: a component that prints the image checks the type.
+      $elements[$delta]['#width'] = (string) $elements[$delta]['#width'];
+      $elements[$delta]['#height'] = (string) $elements[$delta]['#height'];
+
       // Unset the fallback image.
       unset($elements[$delta]['#image']);
     }

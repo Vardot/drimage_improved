@@ -114,6 +114,8 @@ class DrimageFormatterTest extends KernelTestBase {
       $this->setFormatter($mode);
       $build = $this->buildField([$this->image()]);
       $this->assertSame($mode, $build[0]['#data']['image_handling'], "mode {$mode}");
+      $this->assertIsString($build[0]['#width'], "width in mode {$mode}");
+      $this->assertIsString($build[0]['#height'], "height in mode {$mode}");
       if ($mode === 'aspect_ratio') {
         $this->assertArrayHasKey('aspect_ratio', $build[0]['#data']);
       }
