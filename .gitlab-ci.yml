@@ -103,6 +103,10 @@ phpstan:
     - cd /drupal
     - composer config --no-plugins allow-plugins true
     - composer config minimum-stability dev
+    # drupal/core-recommended 11.5.1 allows masterminds/html5 ~2.12.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require --no-update --no-interaction "masterminds/html5:2.13.1 as 2.12.0"
     # focal_point is a soft integration point for Drimage's derivatives; pull it
     # so phpstan-drupal can resolve the classes the module references.
     - retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W mglaman/phpstan-drupal phpstan/extension-installer "drush/drush:^13" drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
@@ -188,6 +192,10 @@ phpunit:
     - cd /drupal
     - composer config --no-plugins allow-plugins true
     - composer config minimum-stability dev
+    # drupal/core-recommended 11.5.1 allows masterminds/html5 ~2.12.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require --no-update --no-interaction "masterminds/html5:2.13.1 as 2.12.0"
     - retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W "drupal/core-dev:~$DRUPAL_CORE" drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
     - retry_net composer install --no-interaction --no-progress --ignore-platform-reqs
     - mkdir -p web/modules/custom && cp -r "$CI_PROJECT_DIR" web/modules/custom/drimage_improved
@@ -260,6 +268,10 @@ phpunit:
       composer config --no-plugins allow-plugins true
       composer config minimum-stability dev
       composer config prefer-stable true
+      # drupal/core-recommended 11.5.1 allows masterminds/html5 ~2.12.0 only, and
+      # Composer refuses that version because of its advisories. Install the fixed
+      # one in its place until a core release allows it.
+      composer require --no-update --no-interaction "masterminds/html5:2.13.1 as 2.12.0"
       retry_net composer require --no-interaction --no-progress --ignore-platform-reqs -W "drush/drush:^13" drupal/focal_point drupal/imageapi_optimize drupal/stage_file_proxy drupal/image_widget_crop drupal/s3fs
       retry_net composer install --no-interaction --no-progress --ignore-platform-reqs
     - cd /drupal
