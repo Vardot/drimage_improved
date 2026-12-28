@@ -11,6 +11,14 @@ Feature: Drimage - Responsive image formatter - Front-end rendering
      Then the drimage images should be rendered
       And the drimage images should be loaded
 
+  # Issue #3639155. The next card of a slider shows only its edge. Its image has to
+  # load too, or that edge stays empty until the visitor moves the slider.
+  @check @local @development
+  Scenario: Check that a Drimage image loads when only its edge shows
+    Given I am an anonymous user
+     When I go to the homepage with only the edge of the first drimage image showing
+     Then the drimage image at the edge should be loaded
+
   @check @local @development @staging @production
   Scenario: Check that a Drimage image ships a no-JavaScript fallback image
     Given I am an anonymous user

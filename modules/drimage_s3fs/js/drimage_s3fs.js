@@ -439,7 +439,7 @@
       if (!observer) {
         observer = new IntersectionObserver(handleIntersection, {
           rootMargin: '50px', // Load images 50px before they enter the viewport
-          threshold: 0.1, // Trigger the callback when 10% of the element is visible
+          threshold: 0, // Load as soon as any part shows, like the edge of the next card in a slider
         });
       }
 
