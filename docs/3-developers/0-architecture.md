@@ -7,7 +7,8 @@
    id, the original dimensions and the active settings.
 2. **Measure.** `js/drimage_improved.js` measures the wrapper, rounds the width against
    the threshold, upscale and downscale settings, and writes the derivative URL into the
-   `img` (and the `source` when WebP is on).
+   `img` (and the `source` when WebP is on). This happens when the image comes on the
+   screen, and for every image when the visitor prints the page.
 3. **Deliver.** The request hits `/drimage/{width}/{height}/{fid}/{iwc_id}/{format}`
    (`drimage_improved.image`, permission *access content*). `DrImageController` hands it to
    `DrimageManager`.

@@ -425,6 +425,16 @@
     resizeTimeout = setTimeout(handleResize, 100);
   });
 
+  // On paper every image is needed, also the ones not yet on the screen.
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.s3_drimage').forEach((el) => {
+      Drupal.drimage_improved.renderEl(el);
+      // The browser must not wait for a scroll, and nothing fades in on paper.
+      el.querySelector('img')?.setAttribute('loading', 'eager');
+      el.classList.remove('is-loading');
+    });
+  });
+
   // Define a Drupal behavior for improved image handling
   Drupal.behaviors.drimage_improved = {
     /**

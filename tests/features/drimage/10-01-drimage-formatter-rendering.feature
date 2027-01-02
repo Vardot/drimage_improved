@@ -19,6 +19,13 @@ Feature: Drimage - Responsive image formatter - Front-end rendering
      When I go to the homepage with only the edge of the first drimage image showing
      Then the drimage image at the edge should be loaded
 
+  # Images load as they come on the screen. On paper every image is needed at once.
+  @check @local @development
+  Scenario: Check that a Drimage image below the screen loads when the visitor prints the page
+    Given I am an anonymous user
+     When I print the homepage with the first drimage image below the screen
+     Then the drimage image below the screen should be loaded
+
   @check @local @development @staging @production
   Scenario: Check that a Drimage image ships a no-JavaScript fallback image
     Given I am an anonymous user
